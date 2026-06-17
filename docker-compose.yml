@@ -1,0 +1,35 @@
+# docker compose up -d --build       启动
+# docker compose logs -f              看日志
+# docker compose down                 停止并删除
+
+services:
+  mcp:
+    # 用当前目录的 Dockerfile 构建
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mcptest:prod
+    container_name: mcptest
+
+    # 端口映射: 主机端口:容器端口
+    # 主机端口可以通过 .env 里的 MCP_PUBLIC_PORT 覆盖，默认 8000
+    ports:
+      - "${MCP_PUBLIC_PORT:-8000}:8000"
+
+    # 自动从同目录的 .env 文件加载变量
+    env_file:
+      - path: .env
+        required: false
+
+    # 重启策略：除非手动 stop，否则容器挂了自动拉起
+    restart: unless-stopped
+
+    # 健康检查继承自 Dockerfile 里的 HEALTHCHECK，这里无需重写
+    # 想覆盖再写 healthcheck: ...
+
+    # 资源限制（可选，按宿主机情况调整）
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: "2.0"
+    #       memory: 2G
