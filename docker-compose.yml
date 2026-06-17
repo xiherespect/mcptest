@@ -14,7 +14,7 @@ services:
     # 端口映射: 主机端口:容器端口
     # 主机端口可以通过 .env 里的 MCP_PUBLIC_PORT 覆盖，默认 8000
     ports:
-      - "${MCP_PUBLIC_PORT:-8000}:8000"
+      - "${MCP_PUBLIC_PORT:-8000}:9000"
 
     # 自动从同目录的 .env 文件加载变量
     env_file:
